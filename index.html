@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marmitaria Dona Marta — Painel Rápido</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Marmitaria Dona Marta</h1>
+      <span class="subtitle">Modo Horário de Pico (11h – 13h)</span>
+    </div>
+
+    <section class="cash-summary" aria-label="Resumo do Caixa">
+      <div class="cash-card">
+        <span>Pedidos Hoje</span>
+        <strong id="summary-count">0</strong>
+      </div>
+      <div class="cash-card paid">
+        <span>Já Recebido</span>
+        <strong id="summary-paid">R$ 0,00</strong>
+      </div>
+      <div class="cash-card pending">
+        <span>A Receber (Motoboy)</span>
+        <strong id="summary-pending">R$ 0,00</strong>
+      </div>
+      <div class="cash-card total">
+        <span>Faturamento Total</span>
+        <strong id="summary-total">R$ 0,00</strong>
+      </div>
+    </section>
+  </header>
+
+  <main class="workspace">
+    <!-- Coluna Esquerda: Lançamento Rápido -->
+    <section class="order-entry">
+      <h2>+ Novo Pedido Rápido</h2>
+
+      <div class="field-group">
+        <label>Cliente Frequente ("Endereço de sempre"):</label>
+        <div id="frequent-customers" class="chip-grid"></div>
+      </div>
+
+      <form id="order-form">
+        <div class="field-group">
+          <label for="customer-name">Nome do Cliente *</label>
+          <input type="text" id="customer-name" placeholder="Ex: Seu Zé" required />
+        </div>
+
+        <div class="field-group">
+          <label for="customer-address">Endereço (deixe vazio para Balcão)</label>
+          <input type="text" id="customer-address" placeholder="Ex: Rua das Flores, 120" />
+        </div>
+
+        <div class="field-group">
+          <label>1. Tamanho da Marmita *</label>
+          <div class="size-selector" id="size-selector">
+            <button type="button" class="size-btn" data-size="P">P<small>R$ 18,00</small></button>
+            <button type="button" class="size-btn active" data-size="M">M<small>R$ 22,00</small></button>
+            <button type="button" class="size-btn" data-size="G">G<small>R$ 26,00</small></button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>2. Ajustes e Adicionais (1 toque)</label>
+          <div class="chip-grid" id="extras-selector">
+            <button type="button" class="chip-btn" data-extra="Sem Feijão">Sem Feijão</button>
+            <button type="button" class="chip-btn" data-extra="Troca Salada por Farofa">Troca Salada → Farofa</button>
+            <button type="button" class="chip-btn" data-extra="Sem Cebola">Sem Cebola</button>
+            <button type="button" class="chip-btn extra-paid" data-extra="Carne Extra">+ Carne (+R$ 6,00)</button>
+            <button type="button" class="chip-btn extra-paid" data-extra="Ovo Frito">+ Ovo (+R$ 2,50)</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>3. Pagamento</label>
+          <div class="payment-row">
+            <select id="payment-method">
+              <option value="Pix">Pix</option>
+              <option value="Dinheiro">Dinheiro</option>
+              <option value="Cartão">Cartão (Maquininha)</option>
+            </select>
+            <label class="paid-toggle">
+              <input type="checkbox" id="is-paid" />
+              <span>Já está PAGO</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          LANÇAR NA COZINHA — <span id="live-total">R$ 22,00</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Coluna Direita: Fila da Cozinha e Entregas -->
+    <section class="kitchen-board">
+      <div class="board-column">
+        <div class="col-header fila">
+          <h3>1. Na Fila (<span id="count-FILA">0</span>)</h3>
+        </div>
+        <div class="card-list" id="list-FILA"></div>
+      </div>
+
+      <div class="board-column">
+        <div class="col-header preparo">
+          <h3>2. Montando (<span id="count-PREPARO">0</span>)</h3>
+        </div>
+        <div class="card-list" id="list-PREPARO"></div>
+      </div>
+
+      <div class="board-column">
+        <div class="col-header entrega">
+          <h3>3. Saiu / Motoboy (<span id="count-ENTREGA">0</span>)</h3>
+        </div>
+        <div class="card-list" id="list-ENTREGA"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <button type="button" id="reset-day-btn" class="danger-outline-btn">Encerrar Dia / Limpar Pedidos</button>
+  </footer>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
