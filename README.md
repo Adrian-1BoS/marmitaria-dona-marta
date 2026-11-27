@@ -2,6 +2,8 @@
 
 **Web App** https://adrian-1bos.github.io/marmitaria-dona-marta/
 
+# Sobre
+
 Web App funcional desenvolvido para resolver a rotina operacional da **Dona Marta (52 anos)** durante o horário de pico (11h às 13h), eliminando a perda de pedidos no WhatsApp, erros na montagem das marmitas e a desorganização no fechamento de caixa.
 
 ---
